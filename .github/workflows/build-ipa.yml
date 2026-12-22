@@ -47,9 +47,9 @@ jobs:
           grep -q 'NSPhotoLibraryAddUsageDescription' "$SRC/project.yml"
           grep -q 'com.tyler.xiangxia.query' "$SRC/project.yml"
           grep -q 'CFBundleDisplayName: 乡下查询' "$SRC/project.yml"
-          grep -q 'MARKETING_VERSION: "2.10"' "$SRC/project.yml"
+          grep -q 'MARKETING_VERSION: "2.11"' "$SRC/project.yml"
           grep -q 'v2.2SalesFast' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
-          grep -q 'CURRENT_PROJECT_VERSION: "20"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "21"' "$SRC/project.yml"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/PosPalAPI.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v1.8ChainSync' "$SRC/XiangXiaClean1/ChainView.swift"
@@ -101,6 +101,15 @@ jobs:
           ! grep -q 'Double(nowT.stock) //' "$SRC/XiangXiaClean1/ChainView.swift"
           grep -q 'v2.9FixBuild' "$SRC/XiangXiaClean1/ContentView.swift"
           ! grep -q '("getSyncStores", "true")' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v2.11Profile' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v2.11Profile' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q 'v2.11SalesAllPages' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
+          grep -q 'v2.11Fix' "$SRC/XiangXiaClean1/PosPalAPI.swift"
+          grep -q 'v2.11Fix' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q 'v2.11Fix' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v2.11Fix' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q 'v2.11Fix' "$SRC/XiangXiaClean1/ChainView.swift"
+          ! grep -q '只显示最近200条' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
           ! grep -q 'var summaryCard' "$SRC/XiangXiaClean1/ContentView.swift"
       - name: Build unsigned IPA
         run: |
@@ -113,7 +122,7 @@ jobs:
           xcodebuild -project TylerRestock.xcodeproj -scheme TylerRestock -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' SWIFT_OPTIMIZATION_LEVEL=-O build
           APP=$(find "$DERIVED/Build/Products" -name '*.app' -print -quit)
           test -n "$APP"; test -f "$APP/Assets.car"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.10"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.11"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.tyler.xiangxia.query"
           STAGE="$RUNNER_TEMP/xx-stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rm -rf "$STAGE"; mkdir -p "$STAGE/Payload"; cp -R "$APP" "$STAGE/Payload/"
