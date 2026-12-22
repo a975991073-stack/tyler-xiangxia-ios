@@ -1,0 +1,80 @@
+name: Build XiangXiaQuery IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tyler-restock-ios.zip'
+concurrency:
+  group: build-ipa-xiangxia
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/xx-src-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          rm -rf "$SRC"; mkdir -p "$SRC"
+          unzip -o tyler-restock-ios.zip -d "$SRC"
+          test -f "$SRC/project.yml"
+          test -d "$SRC/XiangXiaClean1"
+          python3 "$SRC/scripts/fix_swift_operators.py" "$SRC/XiangXiaClean1"
+          test "$(find "$SRC/XiangXiaClean1" -maxdepth 1 -name '*.swift' | wc -l | tr -d ' ')" = "16"
+          grep -q 'XiangXiaQueryChain' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.1XiangXiaEditSync' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.1XiangXiaPickerStock' "$SRC/XiangXiaClean1/SheetsView.swift"
+          grep -q 'v1.1XiangXiaCreateStore' "$SRC/XiangXiaClean1/SheetsView.swift"
+          grep -q 'v1.2WxSheetStay' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.2WxSheetStay' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v1.3WxQrKeepSave' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.3ChainAudit' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q '保存二维码到相册' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.4NameOneBox' "$SRC/XiangXiaClean1/SheetsView.swift"
+          grep -q 'v14.8OriginalFast' "$SRC/XiangXiaClean1/Theme.swift"
+          grep -q 'v14.8NameCnRetry' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v1.5CreateCompact' "$SRC/XiangXiaClean1/SheetsView.swift"
+          grep -q 'v1.4NameOneBox' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q 'v1.4UploadPill' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v1.4PhotoCompress' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          ! grep -q 'createChineseName' "$SRC/XiangXiaClean1/SheetsView.swift"
+          test "$(grep -c 'func jpegData' "$SRC/XiangXiaClean1/PosPalAPI2.swift")" = "1"
+          grep -q 'nameCnCacheV4' "$SRC/XiangXiaClean1/PosPalAPI.swift"
+          grep -q 'NSPhotoLibraryAddUsageDescription' "$SRC/project.yml"
+          grep -q 'com.tyler.xiangxia.query' "$SRC/project.yml"
+          grep -q 'CFBundleDisplayName: 乡下查询' "$SRC/project.yml"
+          grep -q 'MARKETING_VERSION: "1.8"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "8"' "$SRC/project.yml"
+          grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/PosPalAPI.swift"
+          grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v1.8ChainSync' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.8ConfigParity' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.8LoginFast' "$SRC/XiangXiaClean1/PosPalAPI.swift"
+          grep -q 'v1.8TopAlign' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'v1.8BizOverview' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v1.8CreateBeauty' "$SRC/XiangXiaClean1/SheetsView.swift"
+      - name: Build unsigned IPA
+        run: |
+          set -euo pipefail
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          DERIVED="$RUNNER_TEMP/xx-derived-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          rm -rf "$DERIVED"
+          cd "$SRC"
+          xcodegen generate
+          xcodebuild -project TylerRestock.xcodeproj -scheme TylerRestock -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' SWIFT_OPTIMIZATION_LEVEL=-O build
+          APP=$(find "$DERIVED/Build/Products" -name '*.app' -print -quit)
+          test -n "$APP"; test -f "$APP/Assets.car"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "1.8"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.tyler.xiangxia.query"
+          STAGE="$RUNNER_TEMP/xx-stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          rm -rf "$STAGE"; mkdir -p "$STAGE/Payload"; cp -R "$APP" "$STAGE/Payload/"
+          (cd "$STAGE" && zip -r "$GITHUB_WORKSPACE/XiangXiaQuery-unsigned.ipa" Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XiangXiaQuery-unsigned-ipa
+          path: XiangXiaQuery-unsigned.ipa
+          if-no-files-found: error
