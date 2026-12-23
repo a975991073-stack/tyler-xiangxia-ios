@@ -46,9 +46,9 @@ jobs:
           grep -q 'NSPhotoLibraryAddUsageDescription' "$SRC/project.yml"
           grep -q 'com.tyler.xiangxia.query' "$SRC/project.yml"
           grep -q 'CFBundleDisplayName: 乡下查询' "$SRC/project.yml"
-          grep -q 'MARKETING_VERSION: "2.16"' "$SRC/project.yml"
+          grep -q 'MARKETING_VERSION: "2.17"' "$SRC/project.yml"
           grep -q 'v2.2SalesFast' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
-          grep -q 'CURRENT_PROJECT_VERSION: "26"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "27"' "$SRC/project.yml"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/PosPalAPI.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v1.8ChainSync' "$SRC/XiangXiaClean1/ChainView.swift"
@@ -126,10 +126,15 @@ jobs:
           grep -q 'var configContent' "$SRC/XiangXiaClean1/ChainView.swift"
           ! grep -q 'snap.stores.filter' "$SRC/XiangXiaClean1/ChainView.swift"
           grep -q 'v2.16 编译修复' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q 'v2.17EntityFix' "$SRC/XiangXiaClean1/Models.swift"
+          grep -q 'decodedHtmlEntities' "$SRC/XiangXiaClean1/PosPalAPI.swift"
+          grep -q 'normalizedNameText' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q 'v2.17TranslateRetry' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v2.17 供货商名' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q 'v14.4TranslateCacheV4' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
           ! grep -qE 'v2.12TranslateSeq|failedChunk|cachedNameChinese|nameCnRetry|nameCnFailed|nameCnCacheV5' "$SRC/XiangXiaClean1/PosPalAPI2.swift" "$SRC/XiangXiaClean1/ContentView.swift"
           ! grep -rqE 'clients[5]|offlineDict|localDict' "$SRC/XiangXiaClean1"
-          python3 -c "import pathlib; t=pathlib.Path('$SRC/XiangXiaClean1/PosPalAPI2.swift').read_text(); a=t.index('translateChunkToChinese'); b=t.index('translateNameChunk'); seg=t[a:b]; assert seg.index('client=gtx') < seg.index('api.mymemory') and 'dict-chrome-ex' not in seg and 'timeoutIntervalForRequest = 8' in seg, 'en-zh v14.4'; seg2=t[b:]; assert seg2.index('client=gtx') < seg2.index('client=dict-chrome-ex') < seg2.index('api.mymemory'), 'zh-en v14.4'"
+          python3 -c "import pathlib; t=pathlib.Path('$SRC/XiangXiaClean1/PosPalAPI2.swift').read_text(); a=t.index('translateChunkToChinese'); b=t.index('translateNameChunk'); seg=t[a:b]; assert seg.index('client=gtx') < seg.index('api.mymemory') and 'dict-chrome-ex' not in seg and 'timeoutIntervalForRequest = 10' in seg, 'en-zh v14.4'; seg2=t[b:]; assert seg2.index('client=gtx') < seg2.index('client=dict-chrome-ex') < seg2.index('api.mymemory'), 'zh-en v14.4'"
       - name: Build unsigned IPA
         run: |
           set -euo pipefail
@@ -141,7 +146,7 @@ jobs:
           xcodebuild -project TylerRestock.xcodeproj -scheme TylerRestock -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' SWIFT_OPTIMIZATION_LEVEL=-O build
           APP=$(find "$DERIVED/Build/Products" -name '*.app' -print -quit)
           test -n "$APP"; test -f "$APP/Assets.car"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.16"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.17"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.tyler.xiangxia.query"
           STAGE="$RUNNER_TEMP/xx-stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rm -rf "$STAGE"; mkdir -p "$STAGE/Payload"; cp -R "$APP" "$STAGE/Payload/"
