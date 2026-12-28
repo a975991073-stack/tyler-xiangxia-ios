@@ -46,9 +46,9 @@ jobs:
           grep -q 'NSPhotoLibraryAddUsageDescription' "$SRC/project.yml"
           grep -q 'com.tyler.xiangxia.query' "$SRC/project.yml"
           grep -q 'CFBundleDisplayName: 乡下查询' "$SRC/project.yml"
-          grep -q 'MARKETING_VERSION: "2.22.12"' "$SRC/project.yml"
+          grep -q 'MARKETING_VERSION: "2.22.13"' "$SRC/project.yml"
           grep -q 'v2.2SalesFast' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
-          grep -q 'CURRENT_PROJECT_VERSION: "49"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "50"' "$SRC/project.yml"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/PosPalAPI.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v1.8ChainSync' "$SRC/XiangXiaClean1/ChainView.swift"
@@ -173,6 +173,15 @@ jobs:
           grep -q 'v2.22.12CardRowHeight' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v2.22.12RowImageFail' "$SRC/XiangXiaClean1/Theme.swift"
           grep -q 'v2.22.12 审计修复' "$SRC/XiangXiaClean1/TabsView.swift"
+          # v2.22.13 restock-row per-store stock + plain-tap copy
+          grep -q 'v2.22.13RestockStockCopy' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
+          grep -q 'v2.22.13RestockStockCopy' "$SRC/XiangXiaClean1/PrintCardsView.swift"
+          grep -q 'v2.22.13RestockStockCopy' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q 'func refreshRestockStock' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
+          grep -q 'func restockStockDisplayText' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
+          grep -q '条码已复制：' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q 'v2.22.13 补货行库存按新店/老店分别显示' "$SRC/XiangXiaClean1/TabsView.swift"
+          python3 -c "import pathlib; t=pathlib.Path('$SRC/XiangXiaClean1/PrintCardsView.swift').read_text(); seg=t[t.index('struct RestockRowView'):t.index('// MARK: - v9.8')]; assert seg.count('.onTapGesture') == 2 and 'DragGesture' not in seg and 'onLongPressGesture' not in seg and 'simultaneousGesture' not in seg, 'restock row copy must be plain tap only, no drag/long-press stealing scroll'"
           test "$(grep -R 'keyboardDoneToolbar' --include='*.swift' "$SRC/XiangXiaClean1" | wc -l | tr -d ' ')" = "2" || { echo "keyboard 完成 toolbar must exist once (root) + definition"; exit 1; }
           if grep -Rq '确定并同步' --include='*.swift' "$SRC/XiangXiaClean1"; then echo "确定并同步 must be gone (plain 确定 rightmost)"; exit 1; fi
           grep -q 'v2.22.10PickerSortFast' "$SRC/XiangXiaClean1/SheetsView.swift"
@@ -205,8 +214,8 @@ jobs:
           xcodebuild -project TylerRestock.xcodeproj -scheme TylerRestock -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' SWIFT_OPTIMIZATION_LEVEL=-O build
           APP=$(find "$DERIVED/Build/Products" -name '*.app' -print -quit)
           test -n "$APP"; test -f "$APP/Assets.car"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.12"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "49"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.13"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "50"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.tyler.xiangxia.query"
           STAGE="$RUNNER_TEMP/xx-stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rm -rf "$STAGE"; mkdir -p "$STAGE/Payload"; cp -R "$APP" "$STAGE/Payload/"
