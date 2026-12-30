@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -46,9 +46,9 @@ jobs:
           grep -q 'NSPhotoLibraryAddUsageDescription' "$SRC/project.yml"
           grep -q 'com.tyler.xiangxia.query' "$SRC/project.yml"
           grep -q 'CFBundleDisplayName: 乡下查询' "$SRC/project.yml"
-          grep -q 'MARKETING_VERSION: "2.22.18"' "$SRC/project.yml"
+          grep -q 'MARKETING_VERSION: "2.22.19"' "$SRC/project.yml"
           grep -q 'v2.2SalesFast' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
-          grep -q 'CURRENT_PROJECT_VERSION: "55"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "56"' "$SRC/project.yml"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/PosPalAPI.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v1.8ChainSync' "$SRC/XiangXiaClean1/ChainView.swift"
@@ -234,6 +234,41 @@ jobs:
           grep -q 'v2.22.18DiscoverForce' "$SRC/XiangXiaClean1/PosPalAPI.swift"
           grep -q 'force: Bool = false' "$SRC/XiangXiaClean1/PrintService.swift"
           grep -q '6_000_000_000' "$SRC/XiangXiaClean1/PrintService.swift"
+          # v2.22.19 cloud cutout white-bg (single-store .45 params)
+          grep -q 'v2.22.19CloudCutout' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'v2.22.19CloudCutout' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v2.22.19CloudCutout' "$SRC/XiangXiaClean1/SheetsView.swift"
+          grep -q 'v2.22.19 云抠图白底' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q 'enum CutoutCloud' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'enum CutoutWhiteBg' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'struct CutoutPreviewOverlay' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q '抠图白底预览' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q '用抠图上传' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'cutout.a975991073.workers.dev' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'x-cutout-key' "$SRC/XiangXiaClean1/ScannerView.swift"
+          ! grep -q 'static let key' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -qF 'bytes.map { $0 ^ 0x5A }' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q '900 / longest' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'compressionQuality: 0.72' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'timeoutIntervalForRequest = 6' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'timeoutIntervalForResource = 8' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'request.timeoutInterval = 6' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'CutoutCloud.warmUp()' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'maxSide: 1000' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'func resetAllCrop()' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'rotatedImage = nil' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'minWidth: 96, minHeight: 40' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'TylerPressedButtonStyle' "$SRC/XiangXiaClean1/Theme.swift"
+          grep -q 'cutoutPreviewOverlay' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -qF '.overlay { cutoutPreviewOverlay }' "$SRC/XiangXiaClean1/SheetsView.swift"
+          grep -q 'no local fallback' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'func processPhotoUpload' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v2.22.19CutoutFast' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q 'let retryDelay: UInt64 = attempt <= 1' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q '400_000_000' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q 'withTaskGroup' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q 'func attemptWithRetry()' "$SRC/XiangXiaClean1/PosPalAPI2.swift"
+          grep -q 'CADisableMinimumFrameDurationOnPhone: true' "$SRC/project.yml"
       - name: Build unsigned IPA
         run: |
           set -euo pipefail
@@ -245,9 +280,12 @@ jobs:
           xcodebuild -project TylerRestock.xcodeproj -scheme TylerRestock -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' SWIFT_OPTIMIZATION_LEVEL=-O build
           APP=$(find "$DERIVED/Build/Products" -name '*.app' -print -quit)
           test -n "$APP"; test -f "$APP/Assets.car"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.18"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "55"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.19"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "56"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.tyler.xiangxia.query"
+          HZ=$(/usr/libexec/PlistBuddy -c 'Print :CADisableMinimumFrameDurationOnPhone' "$APP/Info.plist" || echo missing)
+          echo "CADisableMinimumFrameDurationOnPhone: $HZ"
+          test "$HZ" = "true" || { echo "120Hz plist key missing in Bundle"; exit 1; }
           STAGE="$RUNNER_TEMP/xx-stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           rm -rf "$STAGE"; mkdir -p "$STAGE/Payload"; cp -R "$APP" "$STAGE/Payload/"
           (cd "$STAGE" && zip -r "$GITHUB_WORKSPACE/XiangXiaQuery-unsigned.ipa" Payload)
