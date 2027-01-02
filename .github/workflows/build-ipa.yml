@@ -46,9 +46,15 @@ jobs:
           grep -q 'NSPhotoLibraryAddUsageDescription' "$SRC/project.yml"
           grep -q 'com.tyler.xiangxia.query' "$SRC/project.yml"
           grep -q 'CFBundleDisplayName: 乡下查询' "$SRC/project.yml"
-          grep -q 'MARKETING_VERSION: "2.22.21"' "$SRC/project.yml"
+          grep -q 'MARKETING_VERSION: "2.22.22"' "$SRC/project.yml"
           grep -q 'v2.2SalesFast' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
-          grep -q 'CURRENT_PROJECT_VERSION: "58"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "59"' "$SRC/project.yml"
+          grep -q 'v2.22.22CropMove' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'v2.22.22CropSliderPerf' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'v2.22.22RestockClearSwap' "$SRC/XiangXiaClean1/ContentView.swift"
+          grep -q 'v2.22.22DupRestockRed' "$SRC/XiangXiaClean1/PrintCardsView.swift"
+          grep -q 'v2.22.22About' "$SRC/XiangXiaClean1/TabsView.swift"
+          ! grep -q 'v2.22.22StockRowTight' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/PosPalAPI.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v1.8ChainSync' "$SRC/XiangXiaClean1/ChainView.swift"
@@ -282,7 +288,7 @@ jobs:
           # changelog updateNotes deleted, its 24 greps repointed to code markers
           grep -q 'v2.22.21 简化' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q '乡下查询 v" + version' "$SRC/XiangXiaClean1/TabsView.swift"
-          grep -q '本版：选机型创建时间完整、库存分色加大，无图点图传图，菜单提速。' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q '本版：裁剪框可拖动移位、拖边/角改大小；清除商品与补货左右调换；重复补货提示标红。' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q 'BUG以及功能异常请联系：cyxdady' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q 'u.wechat.com/EJt6wI_T1lJ_TSZUZvj8cFs' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q '没打开微信，已复制 cyxdady' "$SRC/XiangXiaClean1/TabsView.swift"
@@ -322,8 +328,8 @@ jobs:
           xcodebuild -project TylerRestock.xcodeproj -scheme TylerRestock -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' SWIFT_OPTIMIZATION_LEVEL=-O build
           APP=$(find "$DERIVED/Build/Products" -name '*.app' -print -quit)
           test -n "$APP"; test -f "$APP/Assets.car"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.21"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "58"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.22"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "59"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.tyler.xiangxia.query"
           HZ=$(/usr/libexec/PlistBuddy -c 'Print :CADisableMinimumFrameDurationOnPhone' "$APP/Info.plist" || echo missing)
           echo "CADisableMinimumFrameDurationOnPhone: $HZ"
