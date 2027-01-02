@@ -50,7 +50,7 @@ jobs:
           grep -q 'enum TylerNotify' "$SRC/XiangXiaClean1/Theme.swift"
           grep -q '相册是有限访问' "$SRC/XiangXiaClean1/ScannerView.swift"
           grep -q 'v2.2SalesFast' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
-          grep -q 'CURRENT_PROJECT_VERSION: "59"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "60"' "$SRC/project.yml"
           grep -q 'v2.22.22CropMove' "$SRC/XiangXiaClean1/ScannerView.swift"
           grep -q 'v2.22.22CropSliderPerf' "$SRC/XiangXiaClean1/ScannerView.swift"
           grep -q 'v2.22.22RestockClearSwap' "$SRC/XiangXiaClean1/ContentView.swift"
