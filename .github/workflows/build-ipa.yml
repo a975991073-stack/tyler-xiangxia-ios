@@ -46,16 +46,16 @@ jobs:
           grep -q 'NSPhotoLibraryAddUsageDescription' "$SRC/project.yml"
           grep -q 'com.tyler.xiangxia.query' "$SRC/project.yml"
           grep -q 'CFBundleDisplayName: 乡下查询' "$SRC/project.yml"
-          grep -q 'MARKETING_VERSION: "2.22.24"' "$SRC/project.yml"
+          grep -q 'MARKETING_VERSION: "2.22.25"' "$SRC/project.yml"
           grep -q 'enum TylerNotify' "$SRC/XiangXiaClean1/Theme.swift"
           grep -q '相册是有限访问' "$SRC/XiangXiaClean1/ScannerView.swift"
           grep -q 'v2.2SalesFast' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
-          grep -q 'CURRENT_PROJECT_VERSION: "61"' "$SRC/project.yml"
+          grep -q 'CURRENT_PROJECT_VERSION: "62"' "$SRC/project.yml"
           grep -q 'v2.22.22CropMove' "$SRC/XiangXiaClean1/ScannerView.swift"
           grep -q 'v2.22.22CropSliderPerf' "$SRC/XiangXiaClean1/ScannerView.swift"
           grep -q 'v2.22.22RestockClearSwap' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v2.22.22DupRestockRed' "$SRC/XiangXiaClean1/PrintCardsView.swift"
-          grep -q 'v2.22.24About' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q 'v2.22.25About' "$SRC/XiangXiaClean1/TabsView.swift"
           ! grep -q 'v2.22.22StockRowTight' "$SRC/XiangXiaClean1/ContentView.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/PosPalAPI.swift"
           grep -q 'v1.7BaoDeng' "$SRC/XiangXiaClean1/ContentView.swift"
@@ -290,7 +290,7 @@ jobs:
           # changelog updateNotes deleted, its 24 greps repointed to code markers
           grep -q 'v2.22.21 简化' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q '乡下查询 v" + version' "$SRC/XiangXiaClean1/TabsView.swift"
-          grep -q '本版：相册有限访问改海军蓝金引导卡，可直达设置；保存被拒可直达设置开权限，保存成功提示更醒目。' "$SRC/XiangXiaClean1/TabsView.swift"
+          grep -q '本版：裁剪微调后拖框按新图裁准；权限被拒不再反复弹窗；缓存按账号分开，进价不串号。' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q 'BUG以及功能异常请联系：cyxdady' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q 'u.wechat.com/EJt6wI_T1lJ_TSZUZvj8cFs' "$SRC/XiangXiaClean1/TabsView.swift"
           grep -q '没打开微信，已复制 cyxdady' "$SRC/XiangXiaClean1/TabsView.swift"
@@ -319,6 +319,23 @@ jobs:
           python3 -c "import pathlib; t=pathlib.Path('$SRC/XiangXiaClean1/SheetsView.swift').read_text(); seg=t[t.index('struct ModelPickerRow'):]; assert 'onUploadTap()' in seg and 'placeholder tap picks' not in seg, 'no-image bag must upload, not pick'"
           python3 -c "import pathlib; t=pathlib.Path('$SRC/XiangXiaClean1/ContentView.swift').read_text(); seg=t[t.index('func tabButton'):t.index('var tabBar')]; assert '.contentShape(Rectangle())' in seg and 'minHeight: 52' in seg and 'selectTab(item)' in seg, 'tab whole-cell hit area + instant select'"
           grep -q 'CADisableMinimumFrameDurationOnPhone: true' "$SRC/project.yml"
+          # v2.22.25 audit: crop fine-drag / perm once / account cache
+          grep -q 'v2.22.25CropFineDrag' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'lastFitted = fittedRect(in: lastGeoSize)' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'let fittedNow = lastGeoSize == .zero' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'v2.22.25PermOnce' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'xxPermGuideLimitedShown' "$SRC/XiangXiaClean1/ScannerView.swift"
+          grep -q 'v2.22.25PermOnce' "$SRC/XiangXiaClean1/Theme.swift"
+          grep -q 'v2.22.25PermOnce' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'v2.22.25AcctCache' "$SRC/XiangXiaClean1/PosPalAPI.swift"
+          grep -q 'v2.22.25AcctCache' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
+          grep -q 'v2.22.25AcctCache' "$SRC/XiangXiaClean1/ChainView.swift"
+          grep -q 'static func acctCacheKey' "$SRC/XiangXiaClean1/PosPalAPI.swift"
+          grep -q '完整资料还没拉完，等一下再补货，免得进价不对' "$SRC/XiangXiaClean1/PosPalAPI3.swift"
+          grep -q '这是另一个账号的删除记录' "$SRC/XiangXiaClean1/ChainView.swift"
+          ! grep -rqE 'forKey: "(suppliersCache|unitsCache|categoriesCache|recentSuppliers|imageCount|imageCountDiag|photoStates)"' "$SRC/XiangXiaClean1" --include='*.swift'
+          ! grep -q '2.22.24' "$SRC/project.yml"
+          ! grep -q 'v2.22.24About' "$SRC/XiangXiaClean1/TabsView.swift"
       - name: Build unsigned IPA
         run: |
           set -euo pipefail
@@ -330,8 +347,8 @@ jobs:
           xcodebuild -project TylerRestock.xcodeproj -scheme TylerRestock -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY='' SWIFT_OPTIMIZATION_LEVEL=-O build
           APP=$(find "$DERIVED/Build/Products" -name '*.app' -print -quit)
           test -n "$APP"; test -f "$APP/Assets.car"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.24"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "61"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "2.22.25"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "62"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.tyler.xiangxia.query"
           HZ=$(/usr/libexec/PlistBuddy -c 'Print :CADisableMinimumFrameDurationOnPhone' "$APP/Info.plist" || echo missing)
           echo "CADisableMinimumFrameDurationOnPhone: $HZ"
